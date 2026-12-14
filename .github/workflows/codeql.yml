@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install .NET 8 and .NET 9 SDKs
         if: matrix.language == 'csharp'
