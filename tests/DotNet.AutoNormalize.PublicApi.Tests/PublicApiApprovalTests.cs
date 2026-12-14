@@ -65,6 +65,7 @@ public class PublicApiApprovalTests
         var optionsType = typeof(AutoNormalizeOptions);
         Assert.NotNull(optionsType.GetProperty("TrimStrings"));
         Assert.NotNull(optionsType.GetProperty("TrimMode"));
+        Assert.NotNull(optionsType.GetProperty("CollapseInternalWhitespace"));
         Assert.NotNull(optionsType.GetProperty("EmptyStringsToNull"));
         Assert.NotNull(optionsType.GetProperty("NullToEmptyStrings"));
         Assert.NotNull(optionsType.GetProperty("UnicodeNormalization"));

@@ -4,6 +4,12 @@ All notable changes to DotNet.AutoNormalize will be documented in this file.
 
 The format is based on Keep a Changelog, and this project adheres to Semantic Versioning.
 
+## [1.3.0] - 2026-12-15
+
+### Added
+- **`CollapseInternalWhitespace` (`AutoNormalizeOptions`)**: Opt-in option to collapse consecutive internal whitespace characters (spaces, tabs, newlines) into a single space with a zero-allocation fast-path on clean strings, while respecting `[PreserveWhitespace]`, `[DoNotNormalize]`, and `ProtectSensitiveProperties`.
+- **EF Core Owned Entity Verification**: Added `OwnsOne` integration test coverage in `DotNet.AutoNormalize.EntityFrameworkCore.Tests`.
+
 ## [1.2.0] - 2026-12-10
 
 ### Added

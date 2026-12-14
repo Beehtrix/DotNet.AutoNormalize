@@ -81,6 +81,12 @@ public sealed class StringNormalizerPipeline
             }
         }
 
+        // 4b. Collapse consecutive internal whitespace with zero-allocation fast-path
+        if (_options.CollapseInternalWhitespace && !shouldPreserveWhitespace)
+        {
+            current = CollapseWhitespaceWithFastPath(current);
+        }
+
         // 5. Unicode normalization with fast-path
         if (_options.UnicodeNormalization.HasValue &&
             (metadata is null || !metadata.IsSensitive || !_options.ProtectSensitiveProperties))
@@ -146,5 +152,59 @@ public sealed class StringNormalizerPipeline
                 ? input
                 : input.Trim()
         };
+    }
+
+    private static string CollapseWhitespaceWithFastPath(string value)
+    {
+        int len = value.Length;
+        bool needsCollapse = false;
+        bool prevWasSpace = false;
+
+        for (int i = 0; i < len; i++)
+        {
+            char c = value[i];
+            if (char.IsWhiteSpace(c))
+            {
+                if (prevWasSpace || c != ' ')
+                {
+                    needsCollapse = true;
+                    break;
+                }
+                prevWasSpace = true;
+            }
+            else
+            {
+                prevWasSpace = false;
+            }
+        }
+
+        if (!needsCollapse)
+        {
+            return value;
+        }
+
+        char[] buffer = new char[len];
+        int writeIndex = 0;
+        prevWasSpace = false;
+
+        for (int i = 0; i < len; i++)
+        {
+            char c = value[i];
+            if (char.IsWhiteSpace(c))
+            {
+                if (!prevWasSpace)
+                {
+                    buffer[writeIndex++] = ' ';
+                    prevWasSpace = true;
+                }
+            }
+            else
+            {
+                buffer[writeIndex++] = c;
+                prevWasSpace = false;
+            }
+        }
+
+        return new string(buffer, 0, writeIndex);
     }
 }

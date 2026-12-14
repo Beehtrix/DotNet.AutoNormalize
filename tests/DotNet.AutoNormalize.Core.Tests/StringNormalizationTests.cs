@@ -169,4 +169,51 @@ public class StringNormalizationTests
         });
         Assert.Equal("TEST STRING", upperNormalizer.Normalize("  test string  "));
     }
+
+    [Fact]
+    public void Normalize_CollapseInternalWhitespace_CollapsesRunsAndPreservesCleanReference()
+    {
+        var normalizer = new AutoNormalizer(new AutoNormalizeOptions
+        {
+            CollapseInternalWhitespace = true
+        });
+
+        Assert.Equal("John Doe", normalizer.Normalize("  John   Doe  "));
+        Assert.Equal("Line One Two", normalizer.Normalize("Line\t\tOne\n  Two"));
+
+        string clean = "Already Clean";
+        Assert.True(ReferenceEquals(clean, normalizer.Normalize(clean)));
+    }
+
+    [Fact]
+    public void Normalize_CollapseInternalWhitespace_RespectsPreserveWhitespaceAndSensitiveProperties()
+    {
+        var normalizer = new AutoNormalizer(new AutoNormalizeOptions
+        {
+            CollapseInternalWhitespace = true
+        });
+
+        var model = new CollapseTestModel
+        {
+            Title = "  Hello   World  ",
+            FormattedBody = "  Keep   Indent  ",
+            Password = "  pass   word  "
+        };
+
+        normalizer.Normalize(model);
+
+        Assert.Equal("Hello World", model.Title);
+        Assert.Equal("  Keep   Indent  ", model.FormattedBody);
+        Assert.Equal("  pass   word  ", model.Password);
+    }
+
+    private sealed class CollapseTestModel
+    {
+        public string? Title { get; set; }
+
+        [DotNet.AutoNormalize.Abstractions.PreserveWhitespace]
+        public string? FormattedBody { get; set; }
+
+        public string? Password { get; set; }
+    }
 }

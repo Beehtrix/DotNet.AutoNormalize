@@ -28,6 +28,14 @@ public sealed class AutoNormalizeOptions
     public WhitespaceTrimMode TrimMode { get; set; } = WhitespaceTrimMode.Both;
 
     /// <summary>
+    /// Gets or sets a value indicating whether consecutive internal whitespace characters
+    /// should be collapsed into a single space (<c>' '</c>).
+    /// Defaults to <c>false</c>. Respects <see cref="PreserveWhitespaceAttribute"/>, <see cref="DoNotNormalizeAttribute"/>,
+    /// and <see cref="ProtectSensitiveProperties"/>.
+    /// </summary>
+    public bool CollapseInternalWhitespace { get; set; } = false;
+
+    /// <summary>
     /// Gets or sets a value indicating whether empty or whitespace-only strings should be converted to <c>null</c>.
     /// Defaults to <c>true</c>. Cannot be enabled simultaneously with <see cref="NullToEmptyStrings"/>.
     /// </summary>

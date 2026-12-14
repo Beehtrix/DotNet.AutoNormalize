@@ -17,8 +17,8 @@
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <VersionPrefix>1.2.0</VersionPrefix>
-    <!-- 1.2.0: Fluent Scope Helpers & Endpoint Opt-Out -->
+    <VersionPrefix>1.3.0</VersionPrefix>
+    <!-- 1.3.0: CollapseInternalWhitespace & Owned Entity Verification -->
 
     <!-- Source Link & Symbols -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
