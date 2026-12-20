@@ -98,11 +98,14 @@ public sealed class AutoNormalizeSaveChangesInterceptor : SaveChangesInterceptor
                     continue;
                 }
 
-                PropertyEntry? efProp = entry.Property(propMeta.PropertyName);
-                if (efProp is null)
+                // EntityEntry.Property throws for [NotMapped] or otherwise ignored properties.
+                // Check the EF model first so unmapped strings are skipped.
+                if (entry.Metadata.FindProperty(propMeta.PropertyName) is null)
                 {
                     continue;
                 }
+
+                PropertyEntry efProp = entry.Property(propMeta.PropertyName);
 
                 // Only normalize if modified or added
                 if (!efProp.IsModified && entry.State != EntityState.Added)

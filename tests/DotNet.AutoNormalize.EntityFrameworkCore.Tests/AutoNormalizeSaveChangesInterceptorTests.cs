@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Threading.Tasks;
 using DotNet.AutoNormalize.Abstractions;
 using DotNet.AutoNormalize.Core;
@@ -15,6 +16,9 @@ public class AutoNormalizeSaveChangesInterceptorTests
         public string? FullName { get; set; }
         public string? Email { get; set; }
         public string? PasswordHash { get; set; }
+
+        [NotMapped]
+        public string? TempLabel { get; set; }
 
         [PreserveWhitespace]
         public string? FormattedAddress { get; set; }
@@ -157,6 +161,26 @@ public class AutoNormalizeSaveChangesInterceptorTests
         var updated = context.Customers.Find(customer.Id);
         Assert.NotNull(updated);
         Assert.Equal("Rear Admiral Grace Hopper", updated.FullName);
+    }
+
+    [Fact]
+    public void SaveChanges_NotMappedStringProperty_IsIgnored()
+    {
+        using var context = CreateContext();
+
+        var customer = new CustomerEntity
+        {
+            FullName = "   Ada Lovelace   ",
+            TempLabel = "   keep unmapped value   "
+        };
+
+        context.Customers.Add(customer);
+        context.SaveChanges();
+
+        var saved = context.Customers.Find(customer.Id);
+        Assert.NotNull(saved);
+        Assert.Equal("Ada Lovelace", saved.FullName);
+        Assert.Equal("   keep unmapped value   ", saved.TempLabel);
     }
 
     [Fact]
